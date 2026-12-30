@@ -49,6 +49,14 @@ final class BuildApplication
     /** @param array<string, mixed> $input */
     public function saveNavigation(array $input): array { return $this->client->put($this->base() . '/navigation', $input); }
 
+    // the website (draft only: going live is a deliberate step in the Developer Portal)
+    public function siteCatalogue(): array { return $this->client->get($this->base() . '/site/catalogue'); }
+    public function site(): array { return $this->client->get($this->base() . '/site'); }
+    public function applySiteTemplate(string $key): array { return $this->client->post($this->base() . '/site/template', ['key' => $key]); }
+    /** @param array<string, mixed> $input blocks, theme, seo and expectedRevision (the revision you read) */
+    public function saveSite(array $input): array { return $this->client->put($this->base() . '/site', $input); }
+    public function siteEnquiries(): array { return $this->client->get($this->base() . '/site/enquiries'); }
+
     // the assembled definition
     public function definition(): array { return $this->client->get($this->base() . '/definition'); }
     public function validate(): array { return $this->client->post($this->base() . '/definition/validate', []); }

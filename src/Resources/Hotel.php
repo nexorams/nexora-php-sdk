@@ -32,6 +32,15 @@ final class Hotel
         return $this->client->post('/hotel/reservations', $data, new RequestOptions(idempotencyKey: $idempotencyKey));
     }
 
+    /**
+     * Rooms that can be booked for the dates (GET /hotel/availability).
+     * Query: arrivalDate and departureDate (YYYY-MM-DD) are required; adults, children, roomTypeId, promoCode are optional.
+     */
+    public function searchAvailability(array $query): array
+    {
+        return $this->client->get('/hotel/availability', $query);
+    }
+
     public function listGuests(array $query = []): array
     {
         return $this->client->get('/hotel/guests', $query);

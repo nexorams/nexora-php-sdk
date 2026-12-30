@@ -243,7 +243,7 @@ final class ResourceTest extends TestCase
     public function testCloudBuildMapsToBuildRoutes(): void
     {
         $ok = static fn () => new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['ok' => true]]));
-        $nexora = $this->createMockClient([$ok(), $ok(), $ok(), $ok()]);
+        $nexora = $this->createMockClient([$ok(), $ok(), $ok(), $ok(), $ok(), $ok(), $ok(), $ok()]);
 
         $nexora->cloud()->build()->applyTemplate('school', ['name' => 'Greenfield']);
         $req = $this->getLastRequest();
@@ -256,6 +256,13 @@ final class ResourceTest extends TestCase
         $app = $nexora->cloud()->build()->app('0123456789abcdef01234567');
         $app->createEntity(['name' => 'Club', 'key' => 'club']);
         $this->assertSame('/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities', $this->getLastRequest()->getUri()->getPath());
+
+        $app->applySiteTemplate('church');
+        $this->assertSame('/developer/v1/cloud/build/applications/0123456789abcdef01234567/site/template', $this->getLastRequest()->getUri()->getPath());
+        $app->saveSite(['blocks' => [], 'expectedRevision' => 3]);
+        $this->assertSame('PUT', $this->getLastRequest()->getMethod());
+        $app->siteCatalogue();
+        $this->assertSame('/developer/v1/cloud/build/applications/0123456789abcdef01234567/site/catalogue', $this->getLastRequest()->getUri()->getPath());
 
         $app->change('roles', 'teacher', ['name' => 'Teacher']);
         $req = $this->getLastRequest();
