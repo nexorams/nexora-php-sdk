@@ -101,6 +101,21 @@ class HttpClient
     }
 
     /**
+     * Dispatch an HTTP PUT request.
+     *
+     * @param ?array<string, mixed> $body
+     * @param array<string, mixed>|RequestOptions $options
+     */
+    public function put(string $path, ?array $body = null, array|RequestOptions $options = []): mixed
+    {
+        $opts = $options instanceof RequestOptions ? $options : new RequestOptions(
+            query: $options['query'] ?? [],
+            idempotencyKey: $options['idempotencyKey'] ?? ($options['idempotency_key'] ?? null)
+        );
+        return $this->request('PUT', $path, $body, $opts);
+    }
+
+    /**
      * Dispatch an HTTP DELETE request.
      *
      * @param array<string, mixed>|RequestOptions $options

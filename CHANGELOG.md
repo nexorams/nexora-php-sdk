@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `$nexora->schoolOps()` / `Resources\SchoolOps`: the school's whole management system by code (`catalog`, `get/post/put/patch/delete`, `asStudent($id)`), through `/developer/v1/school-ops`.
+- `$nexora->cloud()->build()` (`CloudBuild`, `BuildApplication`): build applications by code, test keys with `builder:read` / `builder:write`; `HttpClient::put()`.
 - `Modules::enableProjectModule()` / `disableProjectModule()`.
 
 ## [2.2.0] - 2026-12-29

@@ -240,6 +240,29 @@ final class ResourceTest extends TestCase
         $this->assertSame('/developer/v1/project/modules/ATTENDANCE/disable', $this->getLastRequest()->getUri()->getPath());
     }
 
+    public function testCloudBuildMapsToBuildRoutes(): void
+    {
+        $ok = static fn () => new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['ok' => true]]));
+        $nexora = $this->createMockClient([$ok(), $ok(), $ok(), $ok()]);
+
+        $nexora->cloud()->build()->applyTemplate('school', ['name' => 'Greenfield']);
+        $req = $this->getLastRequest();
+        $this->assertSame('POST', $req->getMethod());
+        $this->assertSame('/developer/v1/cloud/build/templates/school/apply', $req->getUri()->getPath());
+
+        $nexora->cloud()->build()->limits();
+        $this->assertSame('/developer/v1/cloud/build/limits', $this->getLastRequest()->getUri()->getPath());
+
+        $app = $nexora->cloud()->build()->app('0123456789abcdef01234567');
+        $app->createEntity(['name' => 'Club', 'key' => 'club']);
+        $this->assertSame('/developer/v1/cloud/build/applications/0123456789abcdef01234567/entities', $this->getLastRequest()->getUri()->getPath());
+
+        $app->change('roles', 'teacher', ['name' => 'Teacher']);
+        $req = $this->getLastRequest();
+        $this->assertSame('PUT', $req->getMethod());
+        $this->assertSame('/developer/v1/cloud/build/applications/0123456789abcdef01234567/roles/teacher', $req->getUri()->getPath());
+    }
+
     public function testSchoolOpsMapsVerbsAndActsAsStudent(): void
     {
         $ok = static fn () => new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['ok' => true]]));

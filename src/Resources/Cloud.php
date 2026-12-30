@@ -28,6 +28,12 @@ final class Cloud
         return $this->client->get('/cloud/installations');
     }
 
+    /** Build applications by code (entities, fields, pages, roles, workflows ...). Test keys with builder scopes. */
+    public function build(): CloudBuild
+    {
+        return new CloudBuild($this->client);
+    }
+
     public function app(string $applicationId): CloudApplication
     {
         return new CloudApplication($this->client, $applicationId);
