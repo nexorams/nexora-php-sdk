@@ -10,6 +10,7 @@ use Nexora\Sdk\Http\HttpClient;
 use Nexora\Sdk\Resources\Deliveries;
 use Nexora\Sdk\Resources\Domains;
 use Nexora\Sdk\Resources\Modules;
+use Nexora\Sdk\Resources\SchoolOps;
 use Nexora\Sdk\Resources\Organizations;
 use Nexora\Sdk\Resources\Plans;
 use Nexora\Sdk\Resources\Subscriptions;
@@ -49,6 +50,7 @@ class Nexora
     private Deliveries $deliveries;
     private Usage $usage;
     private School $school;
+    private SchoolOps $schoolOps;
     private Hospital $hospital;
     private Hotel $hotel;
     private Pharmacy $pharmacy;
@@ -117,6 +119,7 @@ class Nexora
 
         // Sector-specific resources
         $this->school = new School($this->http);
+        $this->schoolOps = new SchoolOps($this->http);
         $this->hospital = new Hospital($this->http);
         $this->hotel = new Hotel($this->http);
         $this->pharmacy = new Pharmacy($this->http);
@@ -153,6 +156,12 @@ class Nexora
     public function users(): Users
     {
         return $this->users;
+    }
+
+    /** The school's whole management system by code: students, classes, CBT, results, fees and more. */
+    public function schoolOps(): SchoolOps
+    {
+        return $this->schoolOps;
     }
 
     public function modules(): Modules
@@ -245,6 +254,7 @@ class Nexora
             'deliveries' => $this->deliveries,
             'usage' => $this->usage,
             'school' => $this->school,
+            'schoolOps' => $this->schoolOps,
             'hospital' => $this->hospital,
             'hotel' => $this->hotel,
             'pharmacy' => $this->pharmacy,
@@ -326,6 +336,7 @@ class Nexora
         $this->deliveries = new Deliveries($this->http);
         $this->usage = new Usage($this->http);
         $this->school = new School($this->http);
+        $this->schoolOps = new SchoolOps($this->http);
         $this->hospital = new Hospital($this->http);
         $this->hotel = new Hotel($this->http);
         $this->pharmacy = new Pharmacy($this->http);

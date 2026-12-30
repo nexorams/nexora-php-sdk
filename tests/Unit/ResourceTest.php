@@ -223,6 +223,43 @@ final class ResourceTest extends TestCase
 
     // ── Modules Tests ────────────────────────────────────────────────────────
 
+    public function testModulesEnableAndDisableProjectModule(): void
+    {
+        $nexora = $this->createMockClient([
+            new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['success' => true, 'enabledModules' => ['ATTENDANCE']]])),
+            new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['success' => true]])),
+        ]);
+
+        $enabled = $nexora->modules()->enableProjectModule('SCH_ATTENDANCE');
+        $req = $this->getLastRequest();
+        $this->assertSame('POST', $req->getMethod());
+        $this->assertSame('/developer/v1/project/modules/SCH_ATTENDANCE/enable', $req->getUri()->getPath());
+        $this->assertSame(['ATTENDANCE'], $enabled['enabledModules']);
+
+        $nexora->modules()->disableProjectModule('ATTENDANCE');
+        $this->assertSame('/developer/v1/project/modules/ATTENDANCE/disable', $this->getLastRequest()->getUri()->getPath());
+    }
+
+    public function testSchoolOpsMapsVerbsAndActsAsStudent(): void
+    {
+        $ok = static fn () => new Response(200, ['Content-Type' => 'application/json'], (string) json_encode(['data' => ['ok' => true]]));
+        $nexora = $this->createMockClient([$ok(), $ok(), $ok()]);
+
+        $nexora->schoolOps()->post('classes', '', ['name' => 'JSS 1']);
+        $req = $this->getLastRequest();
+        $this->assertSame('POST', $req->getMethod());
+        $this->assertSame('/developer/v1/school-ops/classes', $req->getUri()->getPath());
+
+        $nexora->schoolOps()->put('cbt', 'questions/q1/status', ['status' => 'approved']);
+        $req = $this->getLastRequest();
+        $this->assertSame('PUT', $req->getMethod());
+        $this->assertSame('/developer/v1/school-ops/cbt/questions/q1/status', $req->getUri()->getPath());
+        $this->assertSame('', $req->getHeaderLine('X-Act-As-Student'));
+
+        $nexora->schoolOps()->asStudent('stu_9')->post('cbt', 'exams/e1/start');
+        $this->assertSame('stu_9', $this->getLastRequest()->getHeaderLine('X-Act-As-Student'));
+    }
+
     public function testModulesListAndCreditsWithSemanticUnlimited(): void
     {
         $listResponse = new Response(200, ['Content-Type' => 'application/json'], (string) json_encode([

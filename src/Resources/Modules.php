@@ -52,6 +52,29 @@ final class Modules
     }
 
     /**
+     * Activate a module on this project (POST /project/modules/:code/enable). Foundation modules of the sector
+     * (students, classes and teachers for a school) are included and answer `included => true`.
+     *
+     * @return array<string, mixed>
+     */
+    public function enableProjectModule(string $moduleCode): array
+    {
+        /** @var array<string, mixed> */
+        return $this->client->post('/project/modules/' . rawurlencode($moduleCode) . '/enable', []);
+    }
+
+    /**
+     * Deactivate a module on this project (POST /project/modules/:code/disable).
+     *
+     * @return array<string, mixed>
+     */
+    public function disableProjectModule(string $moduleCode): array
+    {
+        /** @var array<string, mixed> */
+        return $this->client->post('/project/modules/' . rawurlencode($moduleCode) . '/disable', []);
+    }
+
+    /**
      * Retrieve developer account module credit summary.
      * Unlimited entitlements are represented semantically with 'unlimited' => true and 'limit' => null.
      *

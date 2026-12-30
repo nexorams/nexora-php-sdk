@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `$nexora->schoolOps()` / `Resources\SchoolOps`: the school's whole management system by code (`catalog`, `get/post/put/patch/delete`, `asStudent($id)`), through `/developer/v1/school-ops`.
+- `Modules::enableProjectModule()` / `disableProjectModule()`.
+
 ## [2.2.0] - 2026-12-29
 
 Backwards compatible: nothing is renamed or removed.
